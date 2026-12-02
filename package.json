@@ -19,6 +19,11 @@
     "dev:shared": "npm run dev --workspace @ai-risk-lab/shared",
     "build:shared": "npm run build --workspace @ai-risk-lab/shared",
     "typecheck:shared": "npm run typecheck --workspace @ai-risk-lab/shared",
-    "build": "npm run build:shared && npm run build:api && npm run build:web"
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "dev": "npm run build:shared && concurrently --kill-others-on-fail --names API,WEB --prefix-colors blue,green \"npm run dev:api\" \"npm run dev:web\"",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
