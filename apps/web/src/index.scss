@@ -1,8 +1,10 @@
 
+@use './styles/abstracts' as tokens;
+
 :root {
-  font-family: Inter, system-ui, sans-serif;
-  color: #e2e8f0;
-  background-color: #0f172a;
+  font-family: tokens.$font-family-base;
+  color: tokens.$color-text-primary;
+  background-color: tokens.$color-background;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;

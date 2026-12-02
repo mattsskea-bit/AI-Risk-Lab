@@ -1,0 +1,75 @@
+
+@use './styles/abstracts' as tokens;
+
+.app {
+  max-width: tokens.$container-max-width;
+  margin: 0 auto;
+  padding: tokens.$spacing-3xl tokens.$spacing-md tokens.$spacing-lg;
+
+  &-header {
+    margin-bottom: tokens.$spacing-2xl;
+
+    .eyebrow {
+      color: tokens.$color-accent;
+      font-size: tokens.$font-size-xs;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: tokens.$spacing-sm 0;
+      font-size: clamp(36px, 6vw, 56px);
+      letter-spacing: -2px;
+    }
+
+    p {
+      max-width: 600px;
+      color: tokens.$color-text-secondary;
+      line-height: 1.7;
+    }
+  }
+
+  footer {
+    margin-top: tokens.$spacing-xl;
+    color: tokens.$color-text-secondary;
+    font-size: tokens.$font-size-xs;
+  }
+}
+
+.status-panel {
+  padding: tokens.$spacing-md;
+  border: 1px solid tokens.$color-border;
+  border-radius: tokens.$border-radius-md;
+  background: tokens.$color-surface;
+
+  h2 {
+    margin: 0 0 tokens.$spacing-sm;
+    font-size: tokens.$font-size-lg;
+  }
+}
+
+.status-list {
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: tokens.$spacing-xs;
+    padding: tokens.$spacing-sm 0;
+    border-bottom: 1px solid tokens.$color-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  dd {
+    margin: 0;
+    color: tokens.$color-text-secondary;
+
+    &.status-online {
+      color: tokens.$color-success;
+    }
+  }
+}
