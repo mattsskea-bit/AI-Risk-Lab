@@ -102,3 +102,59 @@ server startup, routing and controllers.
 
 The initial health endpoint represents liveness,
 not full system readiness or functional correctness.
+
+## ADR-003 — Shared API contracts and frontend/backend communication
+
+**Status:** Accepted
+
+### Context
+
+AI Risk Lab consists of a React frontend and an Express backend that communicate through HTTP and JSON. Independently maintained API definitions could introduce contract inconsistencies, while TypeScript alone cannot guarantee the validity of external runtime data.
+
+### Decision
+
+Introduce an internal shared workspace package containing API contracts and runtime validation schemas using Zod.
+
+Use the Vite development proxy to forward relative `/api` requests to the Express backend.
+
+Separate frontend communication into transport, service, state management and presentation layers.
+
+### Rationale
+
+- Establish a single source of truth for API contracts.
+- Detect incompatible or malformed runtime responses.
+- Decouple frontend code from backend host configuration.
+- Avoid unnecessary cross-origin configuration during local development.
+- Enable reusable HTTP communication and error handling.
+- Support future LLM response validation and technical risk assessment.
+
+### Initial resilience controls
+
+- Explicit HTTP status validation.
+- Runtime JSON response validation.
+- Five-second timeout for health requests.
+- Request cancellation during component cleanup.
+- Cancellation of superseded requests.
+- Explicit loading, success and failure states.
+- Manual recovery through status refresh.
+
+### Trade-offs
+
+- The shared package must be compiled before dependent applications.
+- Changes to shared contracts may require rebuilding or restarting consuming applications.
+- Runtime validation introduces an additional dependency and processing overhead.
+- The Vite development proxy does not provide production routing.
+- Modern browser cancellation APIs may require compatibility measures for older environments.
+
+### Known limitations
+
+- No automatic retry or periodic health polling.
+- No production reverse proxy configuration.
+- No automated integration or resilience tests.
+- No structured request logging or distributed tracing.
+- Client-side cancellation does not guarantee cancellation of backend processing.
+- Health endpoint indicates backend liveness rather than dependency readiness or AI correctness.
+
+### Verification approach
+
+Manually verify successful communication, backend unavailability, recovery, contract violations, HTTP failures, request timeouts and loading behaviour. Record actual outcomes separately from expected outcomes.

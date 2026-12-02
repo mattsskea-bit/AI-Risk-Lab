@@ -1,4 +1,3 @@
-
 @use './styles/abstracts' as tokens;
 
 .app {
@@ -71,5 +70,59 @@
     &.status-online {
       color: tokens.$color-success;
     }
+
+    &.status-loading {
+      color: tokens.$color-warning;
+    }
+
+    &.status-offline {
+      color: tokens.$color-error;
+    }
+  }
+}
+
+.status-details {
+  margin-top: tokens.$spacing-md;
+  color: tokens.$color-text-secondary;
+  font-size: tokens.$font-size-xs;
+
+  p {
+    margin: 0 0 tokens.$spacing-xs;
+  }
+
+  .status-error {
+    color: tokens.$color-error;
+  }
+}
+
+.refresh-button {
+  margin-top: tokens.$spacing-sm;
+  padding: tokens.$spacing-xs tokens.$spacing-sm;
+
+  background: transparent;
+  border: 1px solid tokens.$color-border;
+  border-radius: tokens.$border-radius-md;
+
+  color: tokens.$color-accent;
+  font: inherit;
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+
+  &:hover:not(:disabled) {
+    background-color: tokens.$color-background;
+    border-color: tokens.$color-accent;
+  }
+
+  &:focus-visible {
+    outline: 2px solid tokens.$color-accent;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    color: tokens.$color-text-secondary;
+    cursor: not-allowed;
   }
 }
