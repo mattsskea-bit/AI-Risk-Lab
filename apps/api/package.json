@@ -18,6 +18,7 @@
     "typescript": "^6.0.3"
   },
   "dependencies": {
+    "@ai-risk-lab/shared": "^0.1.0",
     "express": "^5.3.0",
     "helmet": "^8.3.0"
   }

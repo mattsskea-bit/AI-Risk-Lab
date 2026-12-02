@@ -15,6 +15,10 @@
     "dev:api": "npm run dev --workspace @ai-risk-lab/api",
     "build:api": "npm run build --workspace @ai-risk-lab/api",
     "start:api": "npm run start --workspace @ai-risk-lab/api",
-    "typecheck:api": "npm run typecheck --workspace @ai-risk-lab/api"
+    "typecheck:api": "npm run typecheck --workspace @ai-risk-lab/api",
+    "dev:shared": "npm run dev --workspace @ai-risk-lab/shared",
+    "build:shared": "npm run build --workspace @ai-risk-lab/shared",
+    "typecheck:shared": "npm run typecheck --workspace @ai-risk-lab/shared",
+    "build": "npm run build:shared && npm run build:api && npm run build:web"
   }
 }
