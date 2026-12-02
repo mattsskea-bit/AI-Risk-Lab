@@ -1,0 +1,32 @@
+{
+  "convention": "Conventional Commits",
+  "format": "<type>(<optional-scope>): <description>",
+  "types": {
+    "chore": "Configuration and maintenance",
+    "feat": "New functionality",
+    "fix": "Bug fixes",
+    "docs": "Documentation",
+    "test": "Tests and AI evaluations",
+    "refactor": "Code restructuring without changing behaviour",
+    "ci": "CI/CD configuration",
+    "perf": "Performance improvements"
+  },
+  "examples": {
+    "chore": "chore: configure gitignore and secret exclusions",
+    "feat": "feat(api): implement LLM integration",
+    "fix": "fix(api): handle model response timeout",
+    "docs": "docs: update technical risk register",
+    "test": "test(eval): add hallucination evaluation cases",
+    "refactor": "refactor(api): simplify response validation",
+    "ci": "ci: configure Azure deployment pipeline",
+    "perf": "perf(api): reduce model response latency"
+  },
+  "guidelines": [
+    "Use lowercase commit types",
+    "Use imperative language",
+    "Keep descriptions concise",
+    "Use optional scopes to identify affected components",
+    "Keep commits focused on a single logical change",
+    "Avoid unrelated changes in the same commit"
+  ]
+}
