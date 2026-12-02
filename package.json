@@ -2,26 +2,10 @@
   "name": "ai-risk-lab",
   "version": "0.1.0",
   "private": true,
-  "description": "AI system implementation, evaluation and technical risk assurance",
+  "description": "AI system implementation, evaluation, observability and technical risk assurance",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
-  "scripts": {},
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mattsskea-bit/AI-Risk-Lab.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/mattsskea-bit/AI-Risk-Lab/issues"
-  },
-  "homepage": "https://github.com/mattsskea-bit/AI-Risk-Lab#readme"
+  "scripts": {}
 }
