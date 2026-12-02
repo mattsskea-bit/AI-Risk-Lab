@@ -1,4 +1,3 @@
-
 {
   "name": "ai-risk-lab",
   "version": "0.1.0",
@@ -12,6 +11,10 @@
     "dev:web": "npm run dev --workspace @ai-risk-lab/web",
     "build:web": "npm run build --workspace @ai-risk-lab/web",
     "lint:web": "npm run lint --workspace @ai-risk-lab/web",
-    "preview:web": "npm run preview --workspace @ai-risk-lab/web"
+    "preview:web": "npm run preview --workspace @ai-risk-lab/web",
+    "dev:api": "npm run dev --workspace @ai-risk-lab/api",
+    "build:api": "npm run build --workspace @ai-risk-lab/api",
+    "start:api": "npm run start --workspace @ai-risk-lab/api",
+    "typecheck:api": "npm run typecheck --workspace @ai-risk-lab/api"
   }
 }
