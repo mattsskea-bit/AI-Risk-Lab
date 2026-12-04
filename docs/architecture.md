@@ -637,3 +637,99 @@ This decision should be revisited if:
 
 - [Local LLM Benchmark and Technical Assessment](./llm-benchmark.md)
 - [Integration Verification](./integration-verification.md)
+
+### Post-decision verification
+
+**Verification date:** 2026-12-04  
+**Reference:** LLM-API-VER-001  
+**Status:** Exploratory infrastructure verification completed
+
+Following the initial architectural decision, additional experiments were conducted to assess the local LLM runtime, API behaviour, security boundaries and operational resilience.
+
+#### Verified infrastructure configuration
+
+| Component | Verified configuration |
+|---|---|
+| Runtime | Ollama 0.40.19 |
+| Model | qwen2.5:3b |
+| Operating system | Windows |
+| Inference processor | CPU |
+| Network binding | 127.0.0.1 |
+| API port | 11434 |
+| Runtime management | Desktop application with child API server process |
+
+Network listener inspection confirmed that the Ollama API was bound to the IPv4 loopback interface. This configuration was retained following a controlled runtime restart.
+
+No matching registered Ollama Windows services were identified during the diagnostic inspection.
+
+#### Operational resilience verification
+
+| Control | Evidence | Result |
+|---|---|---|
+| Missing model detection | ERR-001 | PASS |
+| Malformed request rejection | ERR-002 | PASS |
+| Invalid parameter rejection | ERR-003 | PASS |
+| Runtime unavailability detection | ERR-004-R1 | PASS |
+| Client timeout handling | ERR-005 | PASS |
+| Runtime and inference recovery | ERR-006-R1 | PASS |
+| Loopback network binding | OBS-102, OBS-115 | Verified |
+
+The initial runtime shutdown experiment did not successfully establish the intended fault condition. Process diagnostics and controlled termination were subsequently used to verify runtime unavailability and successful recovery.
+
+The original unsuccessful experiment and subsequent successful retests are retained in the verification report.
+
+#### Architectural implications
+
+The experimental results support the following implementation decisions:
+
+- All LLM communication shall be mediated by the backend application.
+- Provider-specific communication shall be encapsulated within an interchangeable provider adapter.
+- LLM-generated output shall be treated as untrusted input.
+- Structured output generation shall be supplemented by independent runtime validation.
+- Financial calculations and business rule enforcement shall remain deterministic application responsibilities.
+- Provider errors shall be translated into standardised application errors.
+- Internal provider diagnostics shall not be exposed directly to customers.
+- Lightweight availability checks shall be separated from inference operations.
+- An initial inference timeout of 60 seconds shall be used, subject to further performance evaluation.
+- The initial pricing workflow shall use independent, stateless inference requests.
+- Any future tool execution shall require independent allowlisting and argument validation.
+
+#### Related risk findings
+
+| Finding | Description | Provisional severity |
+|---|---|---|
+| F-003 | Insufficient enforcement of authoritative pricing rules | High |
+| F-004 | Insufficient data type guarantees in unconstrained LLM responses | Medium |
+| F-005 | Structural validation does not establish semantic consistency | Low |
+| F-006 | Insufficient enforcement of declared tool argument restrictions | High |
+
+These findings remain open pending implementation and verification of application-level controls.
+
+#### Residual limitations
+
+The following considerations remain outstanding:
+
+- Server-side cancellation following client timeout.
+- Concurrent inference and resource exhaustion behaviour.
+- Application-level provider failure handling.
+- Automated regression testing.
+- Production deployment security.
+- Comprehensive model licensing review.
+- Model upgrade and regression management.
+- Structured logging, distributed tracing and operational monitoring.
+
+The exploratory results are based on developer-reported evidence and a limited number of experimental observations. They do not establish production readiness, statistical reliability or formal regulatory compliance.
+
+#### Decision review
+
+The original decision to use Ollama with Qwen 2.5 3B remains accepted for the initial local implementation.
+
+No architectural replacement is required at this stage.
+
+The provider abstraction shall preserve the ability to evaluate alternative models and runtimes without introducing provider-specific dependencies into the pricing domain.
+
+**Related documentation:**
+
+- [LLM benchmark report](./llm-benchmark.md)
+- [LLM API verification report](./llm-api-verification.md)
+- [Integration verification report](./integration-verification.md)
