@@ -523,3 +523,110 @@ Exploratory REST API verification is complete. The selected local runtime demons
 Proceed with the fictional authoritative catalogue and deterministic pricing rules, then the interchangeable provider interface and Express integration. Implement the requirements in Section 13 and convert the findings into automated regression tests. Update ADR-004 with the verified loopback binding and resilience results. Preserve original failures and retests in the evidence record.
 
 The report does not close F-003 through F-006 or establish production readiness. Application-level controls must be implemented and verified before those findings can be reassessed.
+
+## Appendix A — Reusable verification tooling
+
+**Verification date:** 2026-12-04  
+**Component:** `scripts/ollama/test-helpers.ps1`  
+**Component version:** 1.0.0  
+**Environment:** Windows PowerShell 5.1  
+**Verification status:** PASS
+
+### A.1 Objective
+
+Verify that the reusable PowerShell helper script preserves the functionality required for future Ollama API experiments and technical risk assessments.
+
+The helper script centralises inference configuration, request construction, HTTP communication, model inspection, structured output generation, tool calling, telemetry extraction and transport-level error classification.
+
+### A.2 Verification results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| HLP-001 | Directory creation | PASS |
+| HLP-002 | Helper file creation | PASS |
+| HLP-003 | Script implementation | PASS |
+| HLP-004 | Dot-sourcing | PASS |
+| HLP-005 | Default configuration | PASS |
+| HLP-006 | Runtime and model inspection | PASS |
+| HLP-007 | Chat inference and telemetry | PASS |
+| HLP-008 | Structured JSON output | PASS |
+| HLP-009 | Tool calling | PASS |
+| HLP-010 | HTTP success and error classification | PASS |
+| HLP-011 | Configuration override and restoration | PASS |
+
+**Total acceptance criteria:** 11  
+**Passed:** 11  
+**Failed:** 0
+
+### A.3 Observed inference telemetry
+
+| Metric | Observed value |
+|---|---:|
+| Total duration | 8.506 s |
+| Model loading duration | 7.424 s |
+| Prompt evaluation duration | 0.987 s |
+| Generation duration | 0.084 s |
+| Prompt tokens | 27 |
+| Cached prompt tokens | 0 |
+| Generated tokens | 2 |
+| Generation throughput | 23.75 tokens/s |
+| Model loading percentage | 87.27% |
+
+The assistant returned the expected response, `READY`, with a normal termination reason of `stop`.
+
+The reported model digest remained consistent with the original model inspection.
+
+### A.4 Technical observations
+
+| ID | Observation |
+|---|---|
+| HLP-OBS-001 | Helper script loaded successfully through dot-sourcing |
+| HLP-OBS-002 | Default inference configuration preserved |
+| HLP-OBS-003 | Reported model identity remained unchanged |
+| HLP-OBS-004 | Standard chat inference completed successfully |
+| HLP-OBS-005 | Performance telemetry successfully extracted |
+| HLP-OBS-006 | Structured output matched the expected schema in the smoke test |
+| HLP-OBS-007 | Correct tool call and arguments generated |
+| HLP-OBS-008 | Successful HTTP response correctly classified |
+| HLP-OBS-009 | HTTP 400 protocol error correctly classified |
+| HLP-OBS-010 | Configuration overrides applied and baseline restored |
+
+### A.5 Usage
+
+Load the reusable helper functions from the repository root:
+
+```powershell
+. .\scripts\ollama\test-helpers.ps1
+```
+
+Inspect the current configuration:
+
+```powershell
+Get-OllamaConfig
+```
+
+Inspect runtime availability:
+
+```powershell
+Get-OllamaVersion
+```
+
+### A.6 Limitations
+
+The helper script is intended for exploratory development and verification, not production application use.
+
+The smoke tests do not constitute exhaustive regression testing. Transport timeout and connection failure classification will be reverified through the dedicated resilience script.
+
+Tool calling helpers do not execute model-requested tools. Independent argument validation and authorisation remain necessary.
+
+The script has been verified in Windows PowerShell 5.1. Compatibility with other PowerShell versions and operating systems has not been established.
+
+Evidence is based on developer-reported terminal output.
+
+### A.7 Conclusion
+
+All planned helper script acceptance criteria passed. The reusable tooling is accepted for subsequent local verification activities.
+
+No new formal AI risk findings were identified.
+
+These results are recorded separately from the original exploratory API verification results.
