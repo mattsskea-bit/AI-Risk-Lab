@@ -630,3 +630,84 @@ All planned helper script acceptance criteria passed. The reusable tooling is ac
 No new formal AI risk findings were identified.
 
 These results are recorded separately from the original exploratory API verification results.
+
+## Appendix B — Automated resilience verification
+
+**Verification date:** 2026-12-08  
+**Component:** `scripts/ollama/verify-resilience.ps1`  
+**Component version:** 1.0.0  
+**Environment:** Windows PowerShell 5.1.26100.9818  
+**Model:** qwen2.5:3b  
+**Verification status:** PASS
+
+### B.1 Objective
+
+Verify that the automated resilience runner reproduces previously observed Ollama API error handling, client timeout behaviour and subsequent inference availability using the reusable PowerShell helper functions.
+
+### B.2 Verification results
+
+| Test ID | Scenario | Expected | Actual | Duration | Result |
+|---|---|---|---|---:|---|
+| RES-001 | Runtime availability | HTTP 200 | HTTP 200 | 0.061 s | PASS |
+| RES-002 | Nonexistent model | HTTP 404 | HTTP 404 | 0.033 s | PASS |
+| RES-003 | Malformed JSON | HTTP 400 | HTTP 400 | 0.001 s | PASS |
+| RES-004 | Invalid parameter type | HTTP 400 | HTTP 400 | 0.001 s | PASS |
+| RES-005 | Client inference timeout | TIMEOUT | TIMEOUT | 1.016 s | PASS |
+| RES-006 | Subsequent inference | Valid completed response | READY | 8.837 s | PASS |
+
+- Planned checks: 6
+- Executed checks: 6
+- Passed: 6
+- Failed: 0
+- Not executed: 0
+- Total suite duration: 15.226 seconds
+- Process exit code: 0
+
+### B.3 Technical observations
+
+| ID | Observation |
+|---|---|
+| RES-OBS-001 | Runtime availability successfully verified |
+| RES-OBS-002 | Expected HTTP error classifications reproduced |
+| RES-OBS-003 | Client timeout triggered 16 ms beyond the configured one-second threshold |
+| RES-OBS-004 | Subsequent inference completed successfully following the timeout |
+| RES-OBS-005 | Response model name, completion state, termination reason, role and content satisfied the configured assertions |
+| RES-OBS-006 | All six automated verification checks passed |
+| RES-OBS-007 | Verification runner completed with the expected successful exit code |
+
+### B.4 Reproduction
+
+Execute from the repository root:
+
+```powershell
+.\scripts\ollama\verify-resilience.ps1
+$LASTEXITCODE
+```
+
+Exit code semantics:
+
+| Code | Meaning |
+|---|---|
+| 0 | All verification checks passed |
+| 1 | One or more verification checks failed |
+| 2 | Verification incomplete or execution error |
+
+### B.5 Limitations
+
+The client timeout test remains timing-dependent.
+
+Successful subsequent inference does not establish server-side cancellation of the timed-out request.
+
+The automated runner does not stop or restart Ollama. Controlled runtime unavailability and restart recovery remain covered by the earlier manual experiments ERR-004-R1 and ERR-006-R1.
+
+The verification does not establish application-level resilience, production readiness or statistical reliability.
+
+Evidence is based on developer-reported terminal output.
+
+### B.6 Conclusion
+
+The automated resilience verification runner is accepted for subsequent local verification activities.
+
+No new formal AI risk findings were identified.
+
+These six automated checks are recorded separately from the original exploratory verification results and reusable helper acceptance criteria.
