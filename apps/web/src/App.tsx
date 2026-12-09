@@ -1,3 +1,4 @@
+import { Container, Grid, GridItem } from "./components/layout";
 import { useHealth } from "./hooks/useHealth";
 
 import "./App.scss";
@@ -21,124 +22,151 @@ function App() {
 
   return (
     <main className="app" data-cy="app">
-      <header className="app__header">
-        <span className="app__eyebrow">
-          AI ENGINEERING &amp; RISK ASSURANCE
-        </span>
+      <Container data-cy="app-container">
+        <header className="app__header">
+          <span className="app__eyebrow">
+            AI ENGINEERING &amp; RISK ASSURANCE
+          </span>
 
-        <h1 className="app__title">AI Risk Lab</h1>
+          <h1 className="app__title">AI Risk Lab</h1>
 
-        <p className="app__description">
-          An experimental environment for exploring AI implementation,
-          evaluation, observability and technical risk assurance.
-        </p>
-      </header>
+          <p className="app__description">
+            An experimental environment for exploring AI implementation,
+            evaluation, observability and technical risk assurance.
+          </p>
+        </header>
 
-      <section
-        className="status-panel"
-        aria-labelledby="system-status-title"
-        data-cy="system-status"
-      >
-        <h2 id="system-status-title" className="status-panel__title">
-          System status
-        </h2>
-
-        <dl className="status-panel__list">
-          <div className="status-panel__row">
-            <dt className="status-panel__label">Frontend</dt>
-
-            <dd
-              className="status-panel__value
-                         status-panel__value--online"
-              data-cy="frontend-status"
+        <Grid className="app__workspace" data-cy="app-grid">
+          <GridItem span={12} lg={8} data-cy="pricing-column">
+            <section
+              className="workspace-placeholder"
+              aria-labelledby="workspace-title"
             >
-              Operational
-            </dd>
-          </div>
+              <h2 id="workspace-title" className="workspace-placeholder__title">
+                Pricing assistant
+              </h2>
 
-          <div className="status-panel__row">
-            <dt className="status-panel__label">Backend API</dt>
+              <p className="workspace-placeholder__description">
+                The controlled AI pricing workspace is currently under
+                development.
+              </p>
+            </section>
+          </GridItem>
 
-            <dd
-              className={`status-panel__value status-panel__value--${backendStatusModifier}`}
-              aria-live="polite"
-              aria-atomic="true"
-              data-cy="backend-status"
+          <GridItem span={12} lg={4} data-cy="status-column">
+            <section
+              className="status-panel"
+              aria-labelledby="system-status-title"
+              data-cy="system-status"
             >
-              {backendStatus}
-            </dd>
-          </div>
+              <h2 id="system-status-title" className="status-panel__title">
+                System status
+              </h2>
 
-          <div className="status-panel__row">
-            <dt className="status-panel__label">LLM service</dt>
+              <dl className="status-panel__list">
+                <div className="status-panel__row">
+                  <dt className="status-panel__label">Frontend</dt>
 
-            <dd className="status-panel__value" data-cy="llm-status">
-              Configured &mdash; not verified
-            </dd>
-          </div>
+                  <dd
+                    className="status-panel__value
+                               status-panel__value--online"
+                    data-cy="frontend-status"
+                  >
+                    Operational
+                  </dd>
+                </div>
 
-          <div className="status-panel__row">
-            <dt className="status-panel__label">Evaluation engine</dt>
+                <div className="status-panel__row">
+                  <dt className="status-panel__label">Backend API</dt>
 
-            <dd className="status-panel__value" data-cy="evaluation-status">
-              Not implemented
-            </dd>
-          </div>
-        </dl>
+                  <dd
+                    className={`status-panel__value status-panel__value--${backendStatusModifier}`}
+                    aria-live="polite"
+                    aria-atomic="true"
+                    data-cy="backend-status"
+                  >
+                    {backendStatus}
+                  </dd>
+                </div>
 
-        <div
-          className="status-panel__details"
-          aria-live="polite"
-          aria-atomic="true"
-          data-cy="status-details"
-        >
-          {state.status === "success" && (
-            <>
-              <p className="status-panel__detail">
-                Last checked: {new Date(state.checkedAt).toLocaleTimeString()}
-              </p>
+                <div className="status-panel__row">
+                  <dt className="status-panel__label">LLM service</dt>
 
-              <p className="status-panel__detail">
-                API uptime: {Math.floor(state.data.uptime)} seconds
-              </p>
-            </>
-          )}
+                  <dd className="status-panel__value" data-cy="llm-status">
+                    Configured &mdash; not verified
+                  </dd>
+                </div>
 
-          {state.status === "error" && (
-            <>
-              <p
-                className="status-panel__detail
-                           status-panel__detail--error"
-                data-cy="health-error"
+                <div className="status-panel__row">
+                  <dt className="status-panel__label">Evaluation engine</dt>
+
+                  <dd
+                    className="status-panel__value"
+                    data-cy="evaluation-status"
+                  >
+                    Not implemented
+                  </dd>
+                </div>
+              </dl>
+
+              <div
+                className="status-panel__details"
+                aria-live="polite"
+                aria-atomic="true"
+                data-cy="status-details"
               >
-                {state.error.message}
-              </p>
+                {state.status === "success" && (
+                  <>
+                    <p className="status-panel__detail">
+                      Last checked:{" "}
+                      {new Date(state.checkedAt).toLocaleTimeString()}
+                    </p>
 
-              <p className="status-panel__detail">
-                Error code: {state.error.code}
-              </p>
+                    <p className="status-panel__detail">
+                      API uptime: {Math.floor(state.data.uptime)} seconds
+                    </p>
+                  </>
+                )}
 
-              <p className="status-panel__detail">
-                Last checked: {new Date(state.checkedAt).toLocaleTimeString()}
-              </p>
-            </>
-          )}
-        </div>
+                {state.status === "error" && (
+                  <>
+                    <p
+                      className="status-panel__detail
+                                 status-panel__detail--error"
+                      data-cy="health-error"
+                    >
+                      {state.error.message}
+                    </p>
 
-        <button
-          className="status-panel__refresh"
-          type="button"
-          disabled={isLoading}
-          onClick={refresh}
-          data-cy="health-refresh"
-        >
-          {isLoading ? "Checking status..." : "Refresh status"}
-        </button>
-      </section>
+                    <p className="status-panel__detail">
+                      Error code: {state.error.code}
+                    </p>
 
-      <footer className="app__footer">
-        AI Risk Lab &mdash; Development environment
-      </footer>
+                    <p className="status-panel__detail">
+                      Last checked:{" "}
+                      {new Date(state.checkedAt).toLocaleTimeString()}
+                    </p>
+                  </>
+                )}
+              </div>
+
+              <button
+                className="status-panel__refresh"
+                type="button"
+                disabled={isLoading}
+                onClick={refresh}
+                data-cy="health-refresh"
+              >
+                {isLoading ? "Checking status..." : "Refresh status"}
+              </button>
+            </section>
+          </GridItem>
+        </Grid>
+
+        <footer className="app__footer">
+          AI Risk Lab &mdash; Development environment
+        </footer>
+      </Container>
     </main>
   );
 }
