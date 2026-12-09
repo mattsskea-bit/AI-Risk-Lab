@@ -51,30 +51,6 @@
 }
 
 // ==========================================================
-// AI Risk Lab — Pricing Workspace Placeholder
-// ==========================================================
-
-.workspace-placeholder {
-  min-height: 16rem;
-
-  border-style: dashed;
-
-  &__title {
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  &__description {
-    max-width: 60ch;
-
-    color: var(--color-text-secondary);
-
-    font-size: var(--font-size-sm);
-    line-height: var(--line-height-relaxed);
-  }
-}
-
-// ==========================================================
 // AI Risk Lab — System Status Panel
 // ==========================================================
 

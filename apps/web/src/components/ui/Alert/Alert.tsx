@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
@@ -20,7 +20,6 @@ export interface AlertProps extends Omit<
   readonly onExited?: () => void;
 }
 
-// Fallback in case transitionend is not dispatched.
 const EXIT_FALLBACK_MS = 250;
 
 export function Alert({
@@ -35,11 +34,21 @@ export function Alert({
   ...rest
 }: AlertProps) {
   const [retained, setRetained] = useState(visible);
+  const exitCompletedRef = useRef(false);
 
-  const shouldRender = visible || retained;
+  const completeExit = useCallback(() => {
+    if (exitCompletedRef.current) {
+      return;
+    }
+
+    exitCompletedRef.current = true;
+    setRetained(false);
+    onExited?.();
+  }, [onExited]);
 
   useEffect(() => {
     if (visible) {
+      exitCompletedRef.current = false;
       return;
     }
 
@@ -52,30 +61,18 @@ export function Alert({
     ).matches;
 
     const timeoutId = window.setTimeout(
-      () => {
-        setRetained(false);
-      },
+      completeExit,
       reducedMotion ? 0 : EXIT_FALLBACK_MS,
     );
 
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [visible, retained]);
+    return () => window.clearTimeout(timeoutId);
+  }, [visible, retained, completeExit]);
 
-  // Synchronize retention when the alert becomes visible.
   if (visible && !retained) {
     setRetained(true);
   }
 
-  useEffect(() => {
-    if (!visible && !retained) {
-      // No callback on an initially hidden alert.
-      return;
-    }
-  }, [visible, retained]);
-
-  if (!shouldRender) {
+  if (!visible && !retained) {
     return null;
   }
 
@@ -111,8 +108,7 @@ export function Alert({
           event.propertyName === "opacity" &&
           !visible
         ) {
-          setRetained(false);
-          onExited?.();
+          completeExit();
         }
       }}
     >

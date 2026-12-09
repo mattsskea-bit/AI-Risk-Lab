@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck:test": "tsc --project tsconfig.test.json",
-    "test": "tsx --test tests/api/*.test.ts tests/hooks/*.test.ts"
+    "test": "tsx --test tests/api/*.test.ts tests/hooks/*.test.ts tests/features/pricing/*.test.ts"
   },
   "dependencies": {
     "@ai-risk-lab/shared": "^0.1.0",

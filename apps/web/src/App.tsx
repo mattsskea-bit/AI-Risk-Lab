@@ -1,12 +1,9 @@
 import { Container, Grid, GridItem, Stack } from "./components/layout";
-
 import { Alert, Badge, Button, Card } from "./components/ui";
-
 import type { BadgeVariant } from "./components/ui";
-
 import { useHealth } from "./hooks/useHealth";
-
 import "./App.scss";
+import { PricingWorkspace } from "./features/pricing";
 
 function App() {
   const { state, refresh } = useHealth();
@@ -47,23 +44,7 @@ function App() {
 
         <Grid className="app__workspace" data-cy="app-grid">
           <GridItem span={12} lg={8} data-cy="pricing-column">
-            <section aria-labelledby="workspace-title">
-              <Card variant="outlined" className="workspace-placeholder">
-                <Stack gap="md">
-                  <h2
-                    id="workspace-title"
-                    className="workspace-placeholder__title"
-                  >
-                    Pricing assistant
-                  </h2>
-
-                  <p className="workspace-placeholder__description">
-                    The controlled AI pricing workspace is currently under
-                    development.
-                  </p>
-                </Stack>
-              </Card>
-            </section>
+            <PricingWorkspace />
           </GridItem>
 
           <GridItem span={12} lg={4} data-cy="status-column">
