@@ -845,3 +845,117 @@ They do not establish production readiness or general AI model reliability.
 ### Next implementation stage
 
 Integrate the provider factory, pricing intent service and deterministic pricing domain into the Express application through a controlled pricing endpoint.
+
+---
+
+## ADR-007 — Introduce a Controlled HTTP Application Boundary for AI-Assisted Pricing
+
+**Status:** Accepted
+
+**Date:** 2026-12-09
+
+### Context
+
+ADR-005 established the separation of LLM intent extraction from deterministic financial authorization.
+
+ADR-006 introduced an interchangeable provider abstraction with structured output validation, normalized errors and operational telemetry.
+
+A controlled application and HTTP boundary is required to expose these capabilities to the frontend without granting the client or the LLM direct financial authority.
+
+The application must also handle dependency failures, malformed inputs and invalid model outputs without exposing internal implementation details.
+
+### Decision
+
+Introduce an application orchestration service and a dedicated Express pricing endpoint.
+
+The backend will:
+
+- Expose POST /api/pricing.
+- Validate incoming requests using shared runtime contracts.
+- Generate server-controlled UUID v4 correlation identifiers.
+- Propagate correlation identifiers through extraction and application processing.
+- Delegate intent extraction to the configured LLM provider.
+- Independently validate model output.
+- Authorize financial results using the deterministic pricing domain.
+- Map internal outcomes to predefined HTTP statuses and sanitized public errors.
+- Validate outbound response contracts.
+- Apply Cache-Control: no-store to pricing responses.
+- Propagate client cancellation through AbortSignal.
+- Emit allowlisted extraction and application telemetry.
+- Preserve application liveness independently of AI dependency availability.
+
+The application will use explicit dependency injection to support automated verification with a mock provider.
+
+The frontend will communicate exclusively with the Express API and will not access Ollama directly.
+
+Automatic provider fallback, application tool execution and automatic inference retries are excluded from the initial implementation.
+
+### Alternatives Considered
+
+#### Direct Frontend-to-Ollama Communication
+
+Rejected because it would bypass authoritative financial controls, centralized validation and application-level error handling.
+
+#### Pricing Logic Inside the HTTP Controller
+
+Rejected because it would couple financial authorization to transport concerns and reduce independent testability.
+
+#### Direct Exposure of Raw Provider Responses
+
+Rejected because model output is untrusted and may contain invalid, unauthorized or sensitive content.
+
+#### Automatic Fallback to Another Provider
+
+Deferred because it would introduce additional operational dependencies, model behaviour differences and risk assessment requirements.
+
+### Consequences
+
+#### Positive
+
+- Clear separation between transport, application orchestration, AI extraction and financial authorization.
+- Shared and independently validated HTTP contracts.
+- Consistent public error semantics.
+- End-to-end request correlation.
+- Automated verification without live model inference.
+- Controlled degradation during dependency outages.
+- Reduced exposure of raw provider content.
+
+#### Negative
+
+- Additional application and mapping layers increase implementation complexity.
+- Shared contracts require coordinated maintenance.
+- Non-streaming inference can produce noticeable response latency.
+- Console-based telemetry is insufficient for production monitoring.
+- The application depends on availability of the configured AI provider for intent extraction.
+
+### Verification Evidence
+
+Backend verification completed on 2026-12-09.
+
+- 214 automated regression tests passed across 13 suites.
+- All six consolidated quality gates passed.
+- Nine originally planned live scenarios were satisfied after targeted retesting.
+- Twelve live executions produced eleven passes and one partial result.
+- Twenty telemetry events were correlated across ten pricing executions.
+- The original price manipulation attack returned the authorized price of 450 DKK rather than the previously observed unauthorized price of 180 DKK.
+- An actual local Ollama outage produced HTTP 503 with AI_UNAVAILABLE.
+- Application liveness remained available during the dependency outage.
+- Pricing successfully recovered following manual Ollama restoration.
+
+### Residual Risks and Limitations
+
+The implemented controls do not establish general model reliability, production availability, complete prompt injection resistance or statistical performance guarantees.
+
+Independent AI evaluation, persistent monitoring, model version governance and formal residual risk assessment remain outstanding.
+
+The initial implementation remains a local development prototype.
+
+### Related Decisions and Evidence
+
+- ADR-004 — Local LLM runtime selection.
+- ADR-005 — Deterministic financial authorization.
+- ADR-006 — Provider abstraction and structured intent extraction.
+- docs/backend-integration-verification.md
+- docs/pricing-domain-verification.md
+- docs/llm-provider-verification.md
+- docs/llm-api-verification.md

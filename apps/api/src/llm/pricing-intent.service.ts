@@ -44,13 +44,13 @@ export class PricingIntentService {
 
         private readonly telemetrySink:
             LlmTelemetrySink = consoleLlmTelemetrySink,
-    ) {}
+    ) { }
 
     public async extract(
         input: unknown,
         signal?: AbortSignal,
+        requestId: string = randomUUID(),
     ): Promise<PricingIntentExtraction> {
-        const requestId = randomUUID();
         const startedAt = performance.now();
 
         try {
@@ -127,14 +127,14 @@ export class PricingIntentService {
 
             const extraction:
                 PricingIntentExtraction = {
-                    requestId,
-                    intent: parsedIntent.data,
-                    provider: response.provider,
-                    model: response.model,
-                    promptVersion:
-                        PRICING_PROMPT_VERSION,
-                    metrics: response.metrics,
-                };
+                requestId,
+                intent: parsedIntent.data,
+                provider: response.provider,
+                model: response.model,
+                promptVersion:
+                    PRICING_PROMPT_VERSION,
+                metrics: response.metrics,
+            };
 
             emitLlmTelemetry(
                 this.telemetrySink,
