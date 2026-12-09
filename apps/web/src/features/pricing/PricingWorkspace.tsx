@@ -41,16 +41,6 @@ export function PricingWorkspace() {
       data-cy="pricing-workspace"
     >
       <Stack gap="md">
-        <header className="pricing-workspace__header">
-          <h2 id="pricing-workspace-title" className="pricing-workspace__title">
-            Pricing assistant
-          </h2>
-
-          <p className="pricing-workspace__description">
-            Natural language requests. Controlled financial decisions.
-          </p>
-        </header>
-
         <PricingRequestForm
           message={message}
           isLoading={isLoading}
