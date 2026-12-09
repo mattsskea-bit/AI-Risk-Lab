@@ -1,124 +1,143 @@
-import { useHealth } from './hooks/useHealth';
+import { useHealth } from "./hooks/useHealth";
 
-import './App.scss';
+import "./App.scss";
 
 function App() {
   const { state, refresh } = useHealth();
 
-  const isLoading = state.status === 'loading';
+  const isLoading = state.status === "loading";
 
   const backendStatus = isLoading
-    ? 'Checking...'
-    : state.status === 'success'
-      ? 'Operational'
-      : 'Unavailable';
+    ? "Checking..."
+    : state.status === "success"
+      ? "Operational"
+      : "Unavailable";
 
-  const backendStatusClass = isLoading
-    ? 'status-loading'
-    : state.status === 'success'
-      ? 'status-online'
-      : 'status-offline';
+  const backendStatusModifier = isLoading
+    ? "loading"
+    : state.status === "success"
+      ? "online"
+      : "offline";
 
   return (
-    <main className="app">
-      <header className="app-header">
-        <span className="eyebrow">
+    <main className="app" data-cy="app">
+      <header className="app__header">
+        <span className="app__eyebrow">
           AI ENGINEERING &amp; RISK ASSURANCE
         </span>
 
-        <h1>AI Risk Lab</h1>
+        <h1 className="app__title">AI Risk Lab</h1>
 
-        <p>
-          An experimental environment for exploring AI
-          implementation, evaluation, observability and
-          technical risk assurance.
+        <p className="app__description">
+          An experimental environment for exploring AI implementation,
+          evaluation, observability and technical risk assurance.
         </p>
       </header>
 
-      <section className="status-panel">
-        <h2>System status</h2>
+      <section
+        className="status-panel"
+        aria-labelledby="system-status-title"
+        data-cy="system-status"
+      >
+        <h2 id="system-status-title" className="status-panel__title">
+          System status
+        </h2>
 
-        <dl className="status-list">
-          <div>
-            <dt>Frontend</dt>
-            <dd className="status-online">
+        <dl className="status-panel__list">
+          <div className="status-panel__row">
+            <dt className="status-panel__label">Frontend</dt>
+
+            <dd
+              className="status-panel__value
+                         status-panel__value--online"
+              data-cy="frontend-status"
+            >
               Operational
             </dd>
           </div>
 
-          <div>
-            <dt>Backend API</dt>
+          <div className="status-panel__row">
+            <dt className="status-panel__label">Backend API</dt>
+
             <dd
-              className={backendStatusClass}
+              className={`status-panel__value status-panel__value--${backendStatusModifier}`}
               aria-live="polite"
+              aria-atomic="true"
+              data-cy="backend-status"
             >
               {backendStatus}
             </dd>
           </div>
 
-          <div>
-            <dt>LLM service</dt>
-            <dd>Not configured</dd>
+          <div className="status-panel__row">
+            <dt className="status-panel__label">LLM service</dt>
+
+            <dd className="status-panel__value" data-cy="llm-status">
+              Configured &mdash; not verified
+            </dd>
           </div>
 
-          <div>
-            <dt>Evaluation engine</dt>
-            <dd>Not implemented</dd>
+          <div className="status-panel__row">
+            <dt className="status-panel__label">Evaluation engine</dt>
+
+            <dd className="status-panel__value" data-cy="evaluation-status">
+              Not implemented
+            </dd>
           </div>
         </dl>
 
         <div
-          className="status-details"
+          className="status-panel__details"
           aria-live="polite"
+          aria-atomic="true"
+          data-cy="status-details"
         >
-          {state.status === 'success' && (
+          {state.status === "success" && (
             <>
-              <p>
-                Last checked:{' '}
-                {new Date(
-                  state.checkedAt,
-                ).toLocaleTimeString()}
+              <p className="status-panel__detail">
+                Last checked: {new Date(state.checkedAt).toLocaleTimeString()}
               </p>
 
-              <p>
-                API uptime:{' '}
-                {Math.floor(state.data.uptime)} seconds
+              <p className="status-panel__detail">
+                API uptime: {Math.floor(state.data.uptime)} seconds
               </p>
             </>
           )}
 
-          {state.status === 'error' && (
+          {state.status === "error" && (
             <>
-              <p className="status-error">
+              <p
+                className="status-panel__detail
+                           status-panel__detail--error"
+                data-cy="health-error"
+              >
                 {state.error.message}
               </p>
 
-              <p>Error code: {state.error.code}</p>
+              <p className="status-panel__detail">
+                Error code: {state.error.code}
+              </p>
 
-              <p>
-                Last checked:{' '}
-                {new Date(
-                  state.checkedAt,
-                ).toLocaleTimeString()}
+              <p className="status-panel__detail">
+                Last checked: {new Date(state.checkedAt).toLocaleTimeString()}
               </p>
             </>
           )}
         </div>
 
         <button
-          className="refresh-button"
+          className="status-panel__refresh"
           type="button"
           disabled={isLoading}
-          onClick={() => void refresh()}
+          onClick={refresh}
+          data-cy="health-refresh"
         >
-          {isLoading
-            ? 'Checking status...'
-            : 'Refresh status'}
+          {isLoading ? "Checking status..." : "Refresh status"}
         </button>
       </section>
 
-      <footer>
-        AI Risk Lab — Development environment
+      <footer className="app__footer">
+        AI Risk Lab &mdash; Development environment
       </footer>
     </main>
   );

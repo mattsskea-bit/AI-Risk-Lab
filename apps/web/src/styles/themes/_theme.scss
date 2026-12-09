@@ -1,0 +1,156 @@
+@use "../abstracts" as tokens;
+
+// ==========================================================
+// AI Risk Lab — Runtime Theme
+// ==========================================================
+
+:root {
+  color-scheme: dark;
+
+  // ======================================================
+  // 1. Surface colours
+  // ======================================================
+
+  --color-background: #{tokens.$color-background};
+  --color-surface: #{tokens.$color-surface};
+  --color-surface-elevated: #{tokens.$color-surface-elevated};
+  --color-surface-interactive: #{tokens.$color-surface-interactive};
+
+  --color-border: #{tokens.$color-border};
+  --color-border-strong: #{tokens.$color-border-strong};
+
+  // ======================================================
+  // 2. Text colours
+  // ======================================================
+
+  --color-text-primary: #{tokens.$color-text-primary};
+  --color-text-secondary: #{tokens.$color-text-secondary};
+  --color-text-supporting: #{tokens.$color-text-supporting};
+  --color-text-inverse: #{tokens.$color-text-inverse};
+  --color-text-disabled: #{tokens.$color-text-disabled};
+
+  // ======================================================
+  // 3. Interactive colours
+  // ======================================================
+
+  --color-primary: #{tokens.$color-primary};
+  --color-primary-hover: #{tokens.$color-primary-hover};
+  --color-accent: #{tokens.$color-accent};
+  --color-focus: #{tokens.$color-focus};
+
+  // ======================================================
+  // 4. Semantic feedback colours
+  // ======================================================
+
+  --color-success: #{tokens.$color-success};
+  --color-warning: #{tokens.$color-warning};
+  --color-error: #{tokens.$color-error};
+  --color-info: #{tokens.$color-info};
+
+  --color-success-surface: #{tokens.$color-success-surface};
+  --color-warning-surface: #{tokens.$color-warning-surface};
+  --color-error-surface: #{tokens.$color-error-surface};
+  --color-info-surface: #{tokens.$color-info-surface};
+
+  // ======================================================
+  // 5. Typography
+  // ======================================================
+
+  --font-family-base: #{tokens.$font-family-base};
+  --font-family-mono: #{tokens.$font-family-mono};
+
+  --font-size-xs: #{tokens.$font-size-xs};
+  --font-size-sm: #{tokens.$font-size-sm};
+  --font-size-base: #{tokens.$font-size-base};
+  --font-size-lg: #{tokens.$font-size-lg};
+  --font-size-xl: #{tokens.$font-size-xl};
+  --font-size-2xl: #{tokens.$font-size-2xl};
+  --font-size-3xl: #{tokens.$font-size-3xl};
+  --font-size-4xl: #{tokens.$font-size-4xl};
+
+  --font-weight-regular: #{tokens.$font-weight-regular};
+  --font-weight-medium: #{tokens.$font-weight-medium};
+  --font-weight-semibold: #{tokens.$font-weight-semibold};
+  --font-weight-bold: #{tokens.$font-weight-bold};
+
+  --line-height-tight: #{tokens.$line-height-tight};
+  --line-height-base: #{tokens.$line-height-base};
+  --line-height-relaxed: #{tokens.$line-height-relaxed};
+
+  // ======================================================
+  // 6. Spacing
+  // ======================================================
+
+  --spacing-unit: #{tokens.$spacing-unit};
+
+  --spacing-2xs: #{tokens.$spacing-2xs};
+  --spacing-xs: #{tokens.$spacing-xs};
+  --spacing-sm: #{tokens.$spacing-sm};
+  --spacing-md: #{tokens.$spacing-md};
+  --spacing-lg: #{tokens.$spacing-lg};
+  --spacing-xl: #{tokens.$spacing-xl};
+  --spacing-2xl: #{tokens.$spacing-2xl};
+  --spacing-3xl: #{tokens.$spacing-3xl};
+
+  --spacing-12: #{tokens.$spacing-12};
+  --spacing-64: #{tokens.$spacing-64};
+
+  // ======================================================
+  // 7. Border radii
+  // ======================================================
+
+  --border-radius-xs: #{tokens.$border-radius-xs};
+  --border-radius-sm: #{tokens.$border-radius-sm};
+  --border-radius-md: #{tokens.$border-radius-md};
+  --border-radius-lg: #{tokens.$border-radius-lg};
+  --border-radius-full: #{tokens.$border-radius-full};
+
+  // ======================================================
+  // 8. Layout
+  // ======================================================
+
+  --container-max-width: #{tokens.$container-max-width};
+
+  --container-padding: #{tokens.$container-padding-mobile};
+  --grid-gap: #{tokens.$grid-gap-mobile};
+
+  // ======================================================
+  // 9. Interaction and motion
+  // ======================================================
+
+  --transition-fast: #{tokens.$transition-fast};
+  --transition-base: #{tokens.$transition-base};
+  --transition-slow: #{tokens.$transition-slow};
+  --transition-easing: #{tokens.$transition-easing};
+
+  --focus-ring-width: #{tokens.$focus-ring-width};
+  --focus-ring-offset: #{tokens.$focus-ring-offset};
+
+  --control-min-height: #{tokens.$control-min-height};
+
+  // ======================================================
+  // 10. Elevation
+  // ======================================================
+
+  --shadow-sm: #{tokens.$shadow-sm};
+  --shadow-md: #{tokens.$shadow-md};
+
+  // ======================================================
+  // 11. Responsive theme values
+  // ======================================================
+
+  @media (min-width: tokens.$breakpoint-lg) {
+    --container-padding: #{tokens.$container-padding-desktop};
+    --grid-gap: #{tokens.$grid-gap-desktop};
+  }
+
+  // ======================================================
+  // 12. Reduced motion preferences
+  // ======================================================
+
+  @media (prefers-reduced-motion: reduce) {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+  }
+}

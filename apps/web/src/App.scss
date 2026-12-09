@@ -1,128 +1,191 @@
-@use './styles/abstracts' as tokens;
+// ==========================================================
+// AI Risk Lab — Application
+// ==========================================================
 
 .app {
-  max-width: tokens.$container-max-width;
-  margin: 0 auto;
-  padding: tokens.$spacing-3xl tokens.$spacing-md tokens.$spacing-lg;
+  width: 100%;
+  max-width: var(--container-max-width);
+  min-height: 100vh;
+  min-height: 100dvh;
 
-  &-header {
-    margin-bottom: tokens.$spacing-2xl;
+  margin-inline: auto;
 
-    .eyebrow {
-      color: tokens.$color-accent;
-      font-size: tokens.$font-size-xs;
-      font-weight: 600;
-      letter-spacing: 2px;
-    }
+  padding: var(--spacing-2xl) var(--container-padding) var(--spacing-lg);
 
-    h1 {
-      margin: tokens.$spacing-sm 0;
-      font-size: clamp(36px, 6vw, 56px);
-      letter-spacing: -2px;
-    }
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 
-    p {
-      max-width: 600px;
-      color: tokens.$color-text-secondary;
-      line-height: 1.7;
-    }
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-2xl);
   }
 
-  footer {
-    margin-top: tokens.$spacing-xl;
-    color: tokens.$color-text-secondary;
-    font-size: tokens.$font-size-xs;
+  &__eyebrow {
+    color: var(--color-accent);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+
+    letter-spacing: 0.12em;
+  }
+
+  &__title {
+    font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-4xl));
+
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+
+    letter-spacing: -0.025em;
+  }
+
+  &__description {
+    max-width: 65ch;
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+  }
+
+  &__footer {
+    margin-top: var(--spacing-xl);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
   }
 }
+
+// ==========================================================
+// AI Risk Lab — System Status Panel
+// ==========================================================
 
 .status-panel {
-  padding: tokens.$spacing-md;
-  border: 1px solid tokens.$color-border;
-  border-radius: tokens.$border-radius-md;
-  background: tokens.$color-surface;
+  min-width: 0;
 
-  h2 {
-    margin: 0 0 tokens.$spacing-sm;
-    font-size: tokens.$font-size-lg;
+  padding: var(--spacing-md);
+
+  background-color: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+
+  &__title {
+    margin-bottom: var(--spacing-sm);
+
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
   }
-}
 
-.status-list {
-  margin: 0;
+  &__list {
+    margin: 0;
+  }
 
-  div {
+  &__row {
     display: flex;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: tokens.$spacing-xs;
-    padding: tokens.$spacing-sm 0;
-    border-bottom: 1px solid tokens.$color-border;
+    justify-content: space-between;
+    align-items: baseline;
+
+    gap: var(--spacing-xs);
+
+    padding-block: var(--spacing-sm);
+
+    border-bottom: 1px solid var(--color-border);
 
     &:last-child {
-      border-bottom: none;
+      border-bottom: 0;
     }
   }
 
-  dd {
+  &__label {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__value {
     margin: 0;
-    color: tokens.$color-text-secondary;
 
-    &.status-online {
-      color: tokens.$color-success;
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    overflow-wrap: anywhere;
+
+    &--online {
+      color: var(--color-success);
     }
 
-    &.status-loading {
-      color: tokens.$color-warning;
+    &--loading {
+      color: var(--color-warning);
     }
 
-    &.status-offline {
-      color: tokens.$color-error;
+    &--offline {
+      color: var(--color-error);
     }
   }
-}
 
-.status-details {
-  margin-top: tokens.$spacing-md;
-  color: tokens.$color-text-secondary;
-  font-size: tokens.$font-size-xs;
+  &__details {
+    display: flex;
+    flex-direction: column;
 
-  p {
-    margin: 0 0 tokens.$spacing-xs;
+    gap: var(--spacing-xs);
+
+    margin-top: var(--spacing-md);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+
+    font-variant-numeric: tabular-nums;
   }
 
-  .status-error {
-    color: tokens.$color-error;
-  }
-}
+  &__detail {
+    overflow-wrap: anywhere;
 
-.refresh-button {
-  margin-top: tokens.$spacing-sm;
-  padding: tokens.$spacing-xs tokens.$spacing-sm;
-
-  background: transparent;
-  border: 1px solid tokens.$color-border;
-  border-radius: tokens.$border-radius-md;
-
-  color: tokens.$color-accent;
-  font: inherit;
-  cursor: pointer;
-
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
-
-  &:hover:not(:disabled) {
-    background-color: tokens.$color-background;
-    border-color: tokens.$color-accent;
+    &--error {
+      color: var(--color-error);
+    }
   }
 
-  &:focus-visible {
-    outline: 2px solid tokens.$color-accent;
-    outline-offset: 3px;
-  }
+  &__refresh {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
 
-  &:disabled {
-    color: tokens.$color-text-secondary;
-    cursor: not-allowed;
+    min-height: var(--control-min-height);
+    max-width: 100%;
+
+    margin-top: var(--spacing-sm);
+
+    padding: var(--spacing-xs) var(--spacing-sm);
+
+    background-color: transparent;
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--border-radius-sm);
+
+    color: var(--color-accent);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    transition:
+      background-color var(--transition-fast) var(--transition-easing),
+      border-color var(--transition-fast) var(--transition-easing);
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-surface-elevated);
+      border-color: var(--color-accent);
+    }
+
+    &:disabled {
+      color: var(--color-text-disabled);
+      border-color: var(--color-border);
+
+      cursor: not-allowed;
+    }
   }
 }
