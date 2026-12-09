@@ -1,0 +1,190 @@
+// ==========================================================
+// AI Risk Lab — TextArea
+// ==========================================================
+
+.textarea {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--spacing-xs);
+
+  min-width: 0;
+
+  // ========================================================
+  // Label
+  // ========================================================
+
+  &__label {
+    color: var(--color-text-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__required {
+    color: var(--color-error);
+  }
+
+  // ========================================================
+  // Native input control
+  // ========================================================
+
+  &__control {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 8rem;
+
+    padding: var(--spacing-sm);
+
+    background-color: var(--color-surface-interactive);
+
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--border-radius-sm);
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+
+    resize: vertical;
+
+    // ======================================================
+    // Interaction transitions
+    // ======================================================
+
+    box-shadow: 0 0 0 0 transparent;
+
+    transition:
+      border-color var(--transition-base) var(--transition-easing),
+      box-shadow var(--transition-base) var(--transition-easing),
+      background-color var(--transition-base) var(--transition-easing);
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+      opacity: 1;
+    }
+
+    // Hover interaction
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(:disabled) {
+        border-color: var(--color-text-secondary);
+      }
+    }
+
+    // Focus interaction
+
+    &:focus:not(:disabled) {
+      border-color: var(--color-focus);
+
+      box-shadow: var(--shadow-focus);
+    }
+
+    // Disabled state
+
+    &:disabled {
+      background-color: var(--color-surface-elevated);
+      border-color: var(--color-border);
+
+      color: var(--color-text-disabled);
+
+      box-shadow: none;
+
+      cursor: not-allowed;
+    }
+  }
+
+  // ========================================================
+  // Feedback
+  // ========================================================
+
+  &__feedback {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: var(--spacing-xs);
+  }
+
+  &__messages {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+
+    gap: var(--spacing-2xs);
+
+    min-width: 0;
+  }
+
+  &__description,
+  &__error,
+  &__counter {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-base);
+  }
+
+  &__description {
+    color: var(--color-text-secondary);
+  }
+
+  &__error {
+    color: var(--color-error);
+  }
+
+  &__counter {
+    flex-shrink: 0;
+
+    margin-inline-start: auto;
+
+    color: var(--color-text-secondary);
+
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // ========================================================
+  // Validation states
+  // ========================================================
+
+  &--invalid &__control:not(:disabled) {
+    border-color: var(--color-error);
+
+    &:focus {
+      border-color: var(--color-error);
+
+      box-shadow: var(--shadow-focus-error);
+    }
+
+    &:focus-visible {
+      outline-color: var(--color-error);
+    }
+  }
+
+  &--disabled &__label {
+    color: var(--color-text-disabled);
+  }
+}
+
+// ==========================================================
+// Reduced motion accessibility
+// ==========================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea__control {
+    transition: none;
+  }
+}
+
+// ==========================================================
+// Forced-colors accessibility
+// ==========================================================
+
+@media (forced-colors: active) {
+  .textarea__control:focus-visible {
+    outline-color: Highlight;
+  }
+}

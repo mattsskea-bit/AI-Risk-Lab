@@ -181,3 +181,18 @@ $control-min-height: 44px;
 
 $shadow-sm: 0 2px 8px rgb(0 0 0 / 12%);
 $shadow-md: 0 8px 24px rgb(0 0 0 / 18%);
+
+// Interaction motion
+
+$motion-hover-offset: -2px;
+$motion-press-scale: 0.97;
+$motion-card-hover-offset: -3px;
+
+// Interactive shadows
+
+$shadow-primary-hover: 0 4px 12px rgb(37 99 235 / 28%);
+
+// Interactive focus shadows
+
+$shadow-focus: 0 0 0 3px rgb(96 165 250 / 16%);
+$shadow-focus-error: 0 0 0 3px rgb(248 113 113 / 16%);

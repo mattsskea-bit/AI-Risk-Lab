@@ -1,0 +1,93 @@
+// ==========================================================
+// AI Risk Lab — Badge
+// ==========================================================
+
+.badge {
+  --badge-color: var(--color-text-secondary);
+  --badge-background: var(--color-surface-elevated);
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: var(--spacing-2xs);
+
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+
+  background-color: var(--badge-background);
+
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-full);
+
+  color: var(--badge-color);
+
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+
+  // ========================================================
+  // Semantic variants
+  // ========================================================
+
+  &--neutral {
+    --badge-color: var(--color-text-secondary);
+    --badge-background: var(--color-surface-elevated);
+  }
+
+  &--info {
+    --badge-color: var(--color-info);
+    --badge-background: var(--color-info-surface);
+  }
+
+  &--success {
+    --badge-color: var(--color-success);
+    --badge-background: var(--color-success-surface);
+  }
+
+  &--warning {
+    --badge-color: var(--color-warning);
+    --badge-background: var(--color-warning-surface);
+  }
+
+  &--error {
+    --badge-color: var(--color-error);
+    --badge-background: var(--color-error-surface);
+  }
+
+  // ========================================================
+  // Sizes
+  // ========================================================
+
+  &--sm {
+    padding: 2px var(--spacing-xs);
+
+    font-size: var(--font-size-xs);
+  }
+
+  &--md {
+    padding: var(--spacing-2xs) var(--spacing-12);
+
+    font-size: var(--font-size-sm);
+  }
+
+  // ========================================================
+  // Elements
+  // ========================================================
+
+  &__dot {
+    flex-shrink: 0;
+
+    width: 0.375rem;
+    height: 0.375rem;
+
+    background-color: currentColor;
+
+    border-radius: var(--border-radius-full);
+  }
+
+  &__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+  }
+}
