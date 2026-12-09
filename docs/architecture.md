@@ -733,3 +733,115 @@ The provider abstraction shall preserve the ability to evaluate alternative mode
 - [LLM benchmark report](./llm-benchmark.md)
 - [LLM API verification report](./llm-api-verification.md)
 - [Integration verification report](./integration-verification.md)
+
+## ADR-006 — Introduce a Provider-Independent LLM Integration Boundary
+
+**Status:** Accepted
+
+**Date:** 2026-12-09
+
+### Context
+
+AI Risk Lab requires natural-language interpretation without delegating financial authority to a language model.
+
+Initial Ollama experiments demonstrated incorrect output types, inconsistent intent classification, susceptibility to price manipulation and unexpected tool arguments.
+
+Direct coupling between application logic and a specific inference runtime would also make automated verification dependent on model availability and nondeterministic inference.
+
+ADR-004 established the experimental local Ollama runtime. ADR-005 established the separation between LLM interpretation and deterministic financial decisions.
+
+This decision defines the application-level provider abstraction supporting those architectural decisions.
+
+### Decision
+
+Introduce a provider-independent TypeScript interface for structured LLM inference.
+
+Implement an Ollama provider for local inference and a configurable mock provider for deterministic software verification.
+
+Provider selection shall be explicit and controlled through validated application configuration.
+
+The application shall not automatically substitute mock responses when the configured Ollama runtime fails.
+
+The provider boundary shall support:
+
+- Structured request and response contracts.
+- Isolated system and user messages.
+- Structured output schema submission.
+- Provider response validation.
+- Controlled error classification.
+- Configurable inference timeouts.
+- Cancellation propagation.
+- Normalized operational metrics.
+- Data-minimized extraction telemetry.
+
+The pricing intent service shall independently parse and validate model-generated content before submitting extracted intentions to the deterministic pricing domain.
+
+The LLM shall not supply authoritative prices, currencies, discount limits or calculated financial amounts.
+
+Tool execution and conversational history are excluded from the initial application scope.
+
+### Alternatives considered
+
+**Direct Ollama integration in Express routes**
+
+Rejected because it couples HTTP handling, inference transport, validation and application behaviour, reducing testability and maintainability.
+
+**Live-model-only automated verification**
+
+Rejected because ordinary software regression would depend on runtime availability, inference latency and potentially variable model responses.
+
+**Automatic fallback to a mock provider**
+
+Rejected because simulated responses could be mistaken for successful real inference, concealing operational failures.
+
+**LLM-generated financial decisions**
+
+Rejected because prompt instructions and structured output constraints do not independently guarantee financial correctness.
+
+### Consequences
+
+Positive consequences:
+
+- Inference transport is separated from application responsibilities.
+- Providers can be substituted through a stable interface.
+- Permanent software tests can execute without a running language model.
+- Provider failures can be represented through controlled application errors.
+- Model-generated content remains subject to independent validation.
+- Financial authority remains within the deterministic pricing domain.
+- Operational evidence can be collected without intentionally logging raw customer or model content.
+
+Trade-offs:
+
+- Additional abstraction and contract maintenance are required.
+- Provider-specific capabilities may require future interface extensions.
+- Structured output schemas and runtime validation contracts must remain aligned.
+- Mock-based verification cannot establish real-model accuracy.
+- Operational monitoring remains incomplete.
+- Client cancellation does not guarantee server-side inference termination.
+
+### Verification evidence
+
+Implementation verification is documented in LPV-001, LLM Provider Implementation and Verification Report.
+
+Observed verification results:
+
+- 141 permanent automated tests passed across nine suites.
+- 96 new permanent tests were introduced.
+- All six workspace quality gates passed.
+- Regression execution without an active Ollama endpoint was verified.
+- Runtime availability was restored after controlled shutdown.
+- Prompt version 1.1.0 passed all six targeted live-model retests.
+
+These results support acceptance of the provider abstraction within the current experimental application scope.
+
+They do not establish production readiness or general AI model reliability.
+
+### Related decisions
+
+- ADR-003 — Shared runtime contracts.
+- ADR-004 — Experimental local Ollama runtime.
+- ADR-005 — Separation of LLM interpretation and deterministic financial decisions.
+
+### Next implementation stage
+
+Integrate the provider factory, pricing intent service and deterministic pricing domain into the Express application through a controlled pricing endpoint.

@@ -10,8 +10,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/domain/pricing/*.test.ts",
-    "test:api": "npm run test --workspace @ai-risk-lab/api"
+    "test": "tsx --test src/domain/pricing/*.test.ts src/llm/*.test.ts src/llm/providers/*.test.ts"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
