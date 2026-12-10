@@ -82,7 +82,7 @@ export function ProductCatalogue({ state, onRefresh }: ProductCatalogueProps) {
             )}
 
             {state.status === "error" && (
-              <span className="visually-hidden">
+              <span className="u-visually-hidden">
                 Product catalogue unavailable.
               </span>
             )}

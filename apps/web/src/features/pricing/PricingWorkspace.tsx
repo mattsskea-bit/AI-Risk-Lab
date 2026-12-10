@@ -2,6 +2,9 @@ import { useState } from "react";
 
 import { Stack } from "../../components/layout";
 import { usePricing } from "../../hooks/usePricing";
+import { useCatalogue } from "../../hooks/useCatalogue";
+
+import { ProductCatalogue } from "../catalogue";
 
 import { PricingRequestForm } from "./components/PricingRequestForm";
 import { PricingResult } from "./components/PricingResult";
@@ -12,6 +15,7 @@ import "./PricingWorkspace.scss";
 export function PricingWorkspace() {
   const [message, setMessage] = useState("");
   const { state, isLoading, submit, cancel, reset } = usePricing();
+  const { state: catalogueState, refresh: refreshCatalogue } = useCatalogue();
 
   function handleMessageChange(value: string) {
     if (isLoading || value === message) {
@@ -41,6 +45,8 @@ export function PricingWorkspace() {
       data-cy="pricing-workspace"
     >
       <Stack gap="md">
+        <ProductCatalogue state={catalogueState} onRefresh={refreshCatalogue} />
+
         <PricingRequestForm
           message={message}
           isLoading={isLoading}
