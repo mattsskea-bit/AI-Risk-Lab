@@ -1,0 +1,39 @@
+/* ==========================================================
+   AI Risk Lab — Accessibility Foundations
+   ========================================================== */
+
+// Consistent keyboard focus indicator.
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+
+  outline-offset: var(--focus-ring-offset);
+}
+
+// Visually hidden content that remains available
+// to assistive technologies.
+
+.u-visually-hidden {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  border: 0;
+}
+
+// Preserve visible focus in forced-colour environments.
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

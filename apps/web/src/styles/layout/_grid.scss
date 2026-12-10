@@ -1,0 +1,72 @@
+@use "../abstracts" as tokens;
+
+// ==========================================================
+// AI Risk Lab — Responsive Grid System
+// ==========================================================
+
+// Breakpoints must remain ordered from smallest to largest
+// to preserve the mobile-first cascade.
+
+$grid-breakpoints: (
+  sm: tokens.$breakpoint-sm,
+  md: tokens.$breakpoint-md,
+  lg: tokens.$breakpoint-lg,
+  xl: tokens.$breakpoint-xl,
+  "2xl": tokens.$breakpoint-2xl,
+);
+
+// ==========================================================
+// 1. Grid foundation
+// ==========================================================
+
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(tokens.$grid-columns, minmax(0, 1fr));
+
+  gap: var(--grid-gap);
+
+  min-width: 0;
+
+  // Gutter variants
+
+  &--compact {
+    gap: var(--spacing-xs);
+  }
+
+  &--no-gap {
+    gap: 0;
+  }
+
+  // Default grid item
+
+  &__item {
+    grid-column: span tokens.$grid-columns;
+
+    min-width: 0;
+  }
+}
+
+// ==========================================================
+// 2. Base column spans
+// ==========================================================
+
+@for $span from 1 through tokens.$grid-columns {
+  .grid__item--span-#{$span} {
+    grid-column: span $span;
+  }
+}
+
+// ==========================================================
+// 3. Responsive column spans
+// ==========================================================
+
+@each $breakpoint, $min-width in $grid-breakpoints {
+  @media (min-width: $min-width) {
+    @for $span from 1 through tokens.$grid-columns {
+      .grid__item--#{$breakpoint}-#{$span} {
+        grid-column: span $span;
+      }
+    }
+  }
+}

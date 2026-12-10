@@ -1,0 +1,16 @@
+// ==========================================================
+// AI Risk Lab — Layout Container
+// ==========================================================
+
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  min-width: 0;
+
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+
+  &--fluid {
+    max-width: none;
+  }
+}

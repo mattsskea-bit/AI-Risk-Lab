@@ -1,125 +1,51 @@
-import { useHealth } from './hooks/useHealth';
+import { Container, Grid, GridItem, Stack } from "./components/layout";
 
-import './App.scss';
+import { PricingWorkspace } from "./features/pricing";
+import { SystemSidebar } from "./features/system";
+
+import "./App.scss";
 
 function App() {
-  const { state, refresh } = useHealth();
-
-  const isLoading = state.status === 'loading';
-
-  const backendStatus = isLoading
-    ? 'Checking...'
-    : state.status === 'success'
-      ? 'Operational'
-      : 'Unavailable';
-
-  const backendStatusClass = isLoading
-    ? 'status-loading'
-    : state.status === 'success'
-      ? 'status-online'
-      : 'status-offline';
-
   return (
-    <main className="app">
-      <header className="app-header">
-        <span className="eyebrow">
-          AI ENGINEERING &amp; RISK ASSURANCE
-        </span>
+    <main className="app" data-cy="app">
+      <Container data-cy="app-container">
+        <header className="app__header">
+          <Stack gap="md">
+            <span className="app__eyebrow">
+              AI ENGINEERING &amp; RISK ASSURANCE
+            </span>
 
-        <h1>AI Risk Lab</h1>
+            <h1 className="app__title">AI Risk Lab</h1>
 
-        <p>
-          An experimental environment for exploring AI
-          implementation, evaluation, observability and
-          technical risk assurance.
-        </p>
-      </header>
+            <p className="app__description">
+              An experimental environment for exploring AI implementation,
+              evaluation, observability and technical risk assurance.
+            </p>
 
-      <section className="status-panel">
-        <h2>System status</h2>
+            <h2 id="app__section-title" className="app__section-title">
+              Pricing assistant
+            </h2>
 
-        <dl className="status-list">
-          <div>
-            <dt>Frontend</dt>
-            <dd className="status-online">
-              Operational
-            </dd>
-          </div>
+            <p className="app__section-description">
+              Natural language requests. Controlled financial decisions.
+            </p>
+          </Stack>
+        </header>
 
-          <div>
-            <dt>Backend API</dt>
-            <dd
-              className={backendStatusClass}
-              aria-live="polite"
-            >
-              {backendStatus}
-            </dd>
-          </div>
+        <Grid className="app__workspace" data-cy="app-grid">
+          <GridItem span={12} lg={8} data-cy="pricing-column">
+            <PricingWorkspace />
+          </GridItem>
 
-          <div>
-            <dt>LLM service</dt>
-            <dd>Not configured</dd>
-          </div>
+          <GridItem span={12} lg={4} data-cy="status-column">
+            <SystemSidebar />
+          </GridItem>
+        </Grid>
 
-          <div>
-            <dt>Evaluation engine</dt>
-            <dd>Not implemented</dd>
-          </div>
-        </dl>
-
-        <div
-          className="status-details"
-          aria-live="polite"
-        >
-          {state.status === 'success' && (
-            <>
-              <p>
-                Last checked:{' '}
-                {new Date(
-                  state.checkedAt,
-                ).toLocaleTimeString()}
-              </p>
-
-              <p>
-                API uptime:{' '}
-                {Math.floor(state.data.uptime)} seconds
-              </p>
-            </>
-          )}
-
-          {state.status === 'error' && (
-            <>
-              <p className="status-error">
-                {state.error.message}
-              </p>
-
-              <p>Error code: {state.error.code}</p>
-
-              <p>
-                Last checked:{' '}
-                {new Date(
-                  state.checkedAt,
-                ).toLocaleTimeString()}
-              </p>
-            </>
-          )}
-        </div>
-
-        <button
-          className="refresh-button"
-          type="button"
-          disabled={isLoading}
-          onClick={() => void refresh()}
-        >
-          {isLoading
-            ? 'Checking status...'
-            : 'Refresh status'}
-        </button>
-      </section>
-
-      <footer>
-        AI Risk Lab — Development environment
-      </footer>
+        <footer className="app__footer">
+          AI Risk Lab &mdash; Development environment
+        </footer>
+      </Container>
     </main>
   );
 }

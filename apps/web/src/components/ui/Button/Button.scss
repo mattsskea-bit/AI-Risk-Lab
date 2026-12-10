@@ -1,0 +1,193 @@
+// ==========================================================
+// AI Risk Lab — Button
+// ==========================================================
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: var(--spacing-xs);
+
+  min-width: 0;
+  min-height: var(--control-min-height);
+  max-width: 100%;
+
+  padding: var(--spacing-xs) var(--spacing-sm);
+
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-sm);
+
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+  text-align: center;
+
+  cursor: pointer;
+
+  // ========================================================
+  // Motion and transitions
+  // ========================================================
+
+  transform: translateY(0) scale(1);
+
+  transition:
+    background-color var(--transition-fast) var(--transition-easing),
+    border-color var(--transition-fast) var(--transition-easing),
+    color var(--transition-fast) var(--transition-easing),
+    transform var(--transition-fast) var(--transition-easing),
+    box-shadow var(--transition-fast) var(--transition-easing);
+
+  // ========================================================
+  // Variants
+  // ========================================================
+
+  &--primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    color: var(--color-text-inverse);
+  }
+
+  &--secondary {
+    background-color: transparent;
+    border-color: var(--color-border-strong);
+
+    color: var(--color-accent);
+  }
+
+  &--ghost {
+    background-color: transparent;
+
+    color: var(--color-text-secondary);
+  }
+
+  // ========================================================
+  // Sizes
+  // ========================================================
+
+  &--sm {
+    padding-inline: var(--spacing-12);
+
+    font-size: var(--font-size-xs);
+  }
+
+  &--md {
+    font-size: var(--font-size-sm);
+  }
+
+  &--lg {
+    min-height: 3rem;
+
+    padding-inline: var(--spacing-md);
+
+    font-size: var(--font-size-base);
+  }
+
+  // ========================================================
+  // Elements
+  // ========================================================
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 1rem;
+    height: 1rem;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ========================================================
+  // Hover interactions
+  // ========================================================
+
+  // Restrict hover effects to devices with a fine pointer.
+  // This prevents persistent hover states on touch devices.
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      transform: translateY(var(--motion-hover-offset));
+    }
+
+    &--primary:hover:not(:disabled) {
+      background-color: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+
+      box-shadow: var(--shadow-primary-hover);
+    }
+
+    &--secondary:hover:not(:disabled) {
+      background-color: var(--color-surface-elevated);
+      border-color: var(--color-accent);
+
+      box-shadow: var(--shadow-sm);
+    }
+
+    &--ghost:hover:not(:disabled) {
+      background-color: var(--color-surface-elevated);
+
+      color: var(--color-text-primary);
+    }
+  }
+
+  // ========================================================
+  // Press interaction
+  // ========================================================
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(var(--motion-press-scale));
+
+    box-shadow: none;
+  }
+
+  // ========================================================
+  // States and modifiers
+  // ========================================================
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &:disabled {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-border);
+
+    color: var(--color-text-disabled);
+
+    transform: none;
+    box-shadow: none;
+
+    cursor: not-allowed;
+  }
+
+  &--loading:disabled {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-border-strong);
+
+    color: var(--color-text-supporting);
+
+    cursor: progress;
+  }
+}
+
+// ==========================================================
+// Reduced motion accessibility
+// ==========================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

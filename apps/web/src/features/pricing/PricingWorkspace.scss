@@ -1,0 +1,13 @@
+.pricing-workspace {
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__outcome {
+    min-width: 0;
+  }
+}

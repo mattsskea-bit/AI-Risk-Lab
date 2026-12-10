@@ -1,0 +1,50 @@
+// ==========================================================
+// AI Risk Lab — Stack
+// ==========================================================
+
+.stack {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  // Spacing variants
+
+  &--gap-none {
+    gap: 0;
+  }
+
+  &--gap-xs {
+    gap: var(--spacing-2xs);
+  }
+
+  &--gap-sm {
+    gap: var(--spacing-xs);
+  }
+
+  &--gap-md {
+    gap: var(--spacing-sm);
+  }
+
+  &--gap-lg {
+    gap: var(--spacing-md);
+  }
+
+  // Alignment variants
+
+  &--align-stretch {
+    align-items: stretch;
+  }
+
+  &--align-start {
+    align-items: flex-start;
+  }
+
+  &--align-center {
+    align-items: center;
+  }
+
+  &--align-end {
+    align-items: flex-end;
+  }
+}
